@@ -10,7 +10,7 @@
         android:maxSdkVersion="30" />
     <application
         android:allowBackup="true"
-        android:label="Midea-BLE/美的 BLE"
+        android:label="${appName}"
         android:supportsRtl="true"
         android:theme="@style/Theme.MideaDemo">
         <activity

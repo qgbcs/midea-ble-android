@@ -7,3 +7,5 @@ app/libs/*.aar
 !app/libs/midea-mobile.aar
 .DS_Store
 gradle/gradle-daemon-jvm.properties
+out/
+__pycache__/

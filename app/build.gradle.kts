@@ -6,17 +6,25 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+// 应用元信息默认值与上游一致；debug_build_secexp.sh 用 -P 覆盖
+// （appName / applicationId / versionCode / versionName），便于出独立签名的调试包。
+val configuredAppName = providers.gradleProperty("appName").orElse("Midea-BLE/美的 BLE")
+val configuredApplicationId = providers.gradleProperty("applicationId").orElse("com.sorinyang.mideable.demo")
+val configuredVersionCode = providers.gradleProperty("versionCode").orElse("1")
+val configuredVersionName = providers.gradleProperty("versionName").orElse("0.1.0")
+
 android {
     namespace = "com.sorinyang.mideable.app"
     compileSdk = 35
     ndkVersion = "27.2.12479018"
 
     defaultConfig {
-        applicationId = "com.sorinyang.mideable.demo"
+        applicationId = configuredApplicationId.get()
         minSdk = 23
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = configuredVersionCode.get().toInt()
+        versionName = configuredVersionName.get()
+        manifestPlaceholders["appName"] = configuredAppName.get()
     }
 
     buildFeatures {
